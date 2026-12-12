@@ -19,8 +19,10 @@ your UI too (this one does, at the bottom of its screen).
 3. Run it in the emulator: `./emu.sh` (a fake machine with recorded data, in a window; mouse = touch). Needs a C++
    compiler and SDL2 (macOS: `brew install sdl2`; Debian/Ubuntu: `sudo apt install libsdl2-dev`).
 4. Build the firmware: `./fw.sh ui` (Sunton ESP32-8048S043, ESP32-S3) or `./fw.sh ui-p4` (Guition JC4880P443,
-   ESP32-P4). Needs [uv](https://docs.astral.sh/uv/) (it runs PlatformIO); the first build downloads the toolchain
-   and takes several minutes.
+   ESP32-P4). Needs ESP-IDF, the release Brewdeck builds with: install it once with `.brewdeck/tools/install-idf.sh`
+   (after the first `./emu.sh` fetched Brewdeck; needs git, Python 3, CMake and Ninja: macOS `brew install cmake
+   ninja`, Debian/Ubuntu `sudo apt install cmake ninja-build ccache libusb-1.0-0`). It downloads the toolchain and
+   takes several minutes; later builds only compile what changed.
 5. Flash it: read Brewdeck's README, "Installing", first (a backup of the board's original flash is required, and a
    Gaggiuino screen has encrypted flash), then point `GAGGI_BACKUP` at your backup:
    `GAGGI_BACKUP=/path/to/backup.bin ./fw.sh ui --flash` (or `ui-p4`). `DRY_RUN=1` shows what it would do.
@@ -40,7 +42,7 @@ names two); a feature whose tag is missing counts as missing, not failed. What y
 
 ## Which Brewdeck
 
-`BREWDECK_REF` names the Brewdeck release your UI builds against (a tag such as `v0.2.0`). Within the core's API
+`BREWDECK_REF` names the Brewdeck release your UI builds against (a tag such as `v0.5.0`). Within the core's API
 version 1, every newer release keeps your UI compiling and working, so updating is a one-line change: put the new tag
 in `BREWDECK_REF` and build again. Brewdeck's release notes say what the API gained. To build against a Brewdeck
 checkout of your own (e.g. while changing Brewdeck itself), set `BREWDECK=/path/to/brewdeck`.
