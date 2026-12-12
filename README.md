@@ -42,7 +42,7 @@ names two); a feature whose tag is missing counts as missing, not failed. What y
 
 ## Which Brewdeck
 
-`BREWDECK_REF` names the Brewdeck release your UI builds against (a tag such as `v0.5.0`). Within the core's API
+`BREWDECK_REF` names the Brewdeck release your UI builds against (a tag such as `v0.6.0`). Within the core's API
 version 1, every newer release keeps your UI compiling and working, so updating is a one-line change: put the new tag
 in `BREWDECK_REF` and build again. Brewdeck's release notes say what the API gained. To build against a Brewdeck
 checkout of your own (e.g. while changing Brewdeck itself), set `BREWDECK=/path/to/brewdeck`.
